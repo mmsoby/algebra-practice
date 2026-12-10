@@ -16,10 +16,14 @@ description: A mixed Algebra 1 practice test covering all topics, like the real 
 
 ## 2. Build the test
 
-Draw from every file in `topics/`, roughly evenly, more from topics marked
-`weight: high`. Mix difficulty: about a third easy, half medium, the rest
-hard. Include about 4 multiple-choice questions (A–D) in a full test (2 in a
-short one), because the real test likely has some, and 3–4 word problems.
+Draw from the four `topics/topic-*.md` files roughly evenly (a full test is
+about 4 questions from each Topic plus 4 vocab). Mix difficulty: about a
+third easy, half medium, the rest hard. Include:
+- About 4 multiple-choice questions (A–D) in a full test (2 in a short one).
+- **Vocab questions** from `topics/vocab.md`: 4 in a full test, 2 in a short one.
+- At most 1–2 word problems (the teacher says they're not important).
+- Some graph/table questions she can solve with **Desmos**; tell her at the
+  start she may use it.
 
 Write the whole test before starting so the numbers don't drift, but show
 only one question at a time.

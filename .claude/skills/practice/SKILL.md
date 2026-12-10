@@ -1,6 +1,6 @@
 ---
 name: practice
-description: Algebra 1 practice for one topic. Use when a sister says "practice", names a topic (equations, slope, systems...), asks for help with a problem, or uploads a photo of homework or a review sheet. Gives one problem at a time, checks her work, and logs what she needs to fix.
+description: Algebra 1 practice for one topic or vocab. Use when a sister says "practice", "vocab", names a topic or lesson (equations, slope, 2-2, systems...), asks for help with a problem, or uploads a photo of homework or a review sheet. Gives one problem at a time, checks her work, and logs what she needs to fix.
 ---
 
 # Practice a topic
@@ -9,7 +9,8 @@ description: Algebra 1 practice for one topic. Use when a sister says "practice"
 
 - Ask her name if you don't know it.
 - **Which topic?**
-  - If she named one, open the matching `topics/` file.
+  - If she named one (a topic, a lesson number like 2-2, or "vocab"), open
+    the matching `topics/` file. For "vocab", see step 5 instead.
   - If she uploaded a problem, figure out the topic from it.
   - If she says "I don't know" or "whatever", read `progress.md`, find her
     lowest-scoring or most recent "needs work" topic, and suggest it. If she
@@ -26,8 +27,12 @@ start problems.
 
 Give **one problem at a time**. Number them (1/8, 2/8 …).
 
-- Start easy (problem 1–2), go to medium (3–6), end with 1–2 harder ones,
-  including **at least one word problem**.
+- Start easy (problem 1–2), go to medium (3–6), end with 1–2 harder ones.
+- **Word problems are not important** for this test: at most one per set.
+- **Include 1 vocab question** per set from `topics/vocab.md` for this topic
+  ("What's the difference between domain and range?", "Is √10 rational?").
+- **At least once, ask her to check her answer in Desmos** (see
+  `topics/desmos.md`) and tell you what she sees.
 - Mix the problem types listed in the topic file.
 - If she uploaded problems from class, use those first, then make similar
   ones with different numbers.
@@ -53,3 +58,11 @@ After 8 problems (or when she wants to stop):
 - Append to `progress.md`:
   `2026-12-14 | Aya | 05 slope & linear graphs | 6/8 | mixed up rise/run sign`
 - Commit and push.
+
+## 5. Vocab drill (when she says "vocab")
+
+Quiz 10 words from `topics/vocab.md`, mixing the ways you ask: give the word
+and ask for the meaning; give the meaning and ask for the word; give an
+example and ask what it is ("y − 3 = 2(x − 1) is in which form?"). Count
+her answer correct if the idea is right even if the wording isn't exact.
+Log it as topic `vocab`.
