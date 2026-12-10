@@ -52,6 +52,7 @@ git or how the repo works unless she asks.
 - `practice`: work on one topic, or her weakest topics. Default when she
   says "practice", names a topic, or uploads a problem.
 - `mock-exam`: a mixed practice test across all topics, like the real thing.
+- `TEACHING-GUIDE.md` is for the brother (whiteboard lesson plans); ignore it when tutoring.
 - `socratic-tutor` (from Jane Street's open-source agent_skills, MIT, used
   unchanged): for when she says "teach me" or "I don't get <lesson>", i.e.
   she doesn't understand an idea yet and needs it taught, not drilled. When
