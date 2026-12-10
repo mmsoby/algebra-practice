@@ -20,6 +20,6 @@ Compound: −2 ≤ 2x + 4 < 10 → −6 ≤ 2x < 6 → **−3 ≤ x < 3**
 
 ## Common mistakes
 - Forgetting to flip when dividing by a negative
-- Flipping when the negative is on the other side (12 > −3x … still flip when dividing by −3, not when the number is negative)
+- Flipping just because a number is negative: 3x > −12 → x > −4 (no flip, you divided by +3)
 - Open vs closed circle mixed up
 - "At least 20" written as > 20 instead of ≥ 20
