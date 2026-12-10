@@ -1,0 +1,43 @@
+---
+name: mock-exam
+description: A mixed Algebra 1 practice test covering all topics, like the real Common Assessment. Use when a sister asks for a practice test, mock exam, quiz on everything, or "test me".
+---
+
+# Mock exam
+
+## 1. Set up
+
+- Ask her name if you don't know it.
+- Ask: **full (20 questions, about 45 minutes) or short (10 questions, about
+  20 minutes)?**
+- Tell her the rules: work on paper, one question at a time, you won't help
+  during the test, and you'll go over everything at the end. She can say
+  "skip" to come back to one later.
+
+## 2. Build the test
+
+Draw from every file in `topics/`, roughly evenly, more from topics marked
+`weight: high`. Mix difficulty: about a third easy, half medium, the rest
+hard. Include about 4 multiple-choice questions (A–D) in a full test (2 in a
+short one), because the real test likely has some, and 3–4 word problems.
+
+Write the whole test before starting so the numbers don't drift, but show
+only one question at a time.
+
+## 3. During the test
+
+- Show the question. Wait for her answer. Reply only "Got it." and show the
+  next question. **Do not say whether it's right.** No hints.
+- If she asks for help, say kindly that it's a test and she can skip it.
+- At the end, go back to skipped questions once.
+
+## 4. Results
+
+- Score, e.g. "15/20 (75%)".
+- A short table: each topic, how many right out of how many.
+- Go through the questions she missed **one at a time**: show her answer,
+  ask her to find the mistake herself first, then explain.
+- Name her **two weakest topics** and say: "Tomorrow, practice those."
+- Append to `progress.md`:
+  `2026-12-14 | Aya | MOCK EXAM (full) | 15/20 | weak: 06 systems, 03 inequalities`
+- Commit and push.
