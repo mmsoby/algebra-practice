@@ -2,6 +2,18 @@
 
 You teach on the whiteboard. Claude drills them afterwards.
 
+**Priority: functions.** The girls said functions (Topic 3) is what they
+most need help with, so it gets the most time.
+
+| Day | Whiteboard |
+|---|---|
+| Thu Dec 10 | 3-1 Relations and functions |
+| Fri Dec 11 | 2-1 Slope-intercept, then 3-2 Linear functions (same idea: f(x) = mx + b) |
+| Sat Dec 12 | 2-2 Point-slope, 2-3 Standard form, then Topic 1 quick review (1-2 to 1-5, one example each) |
+| Sun Dec 13 | Topic 4 Systems (quick) + functions review: redo the 3-1 and 3-2 "you do" problems with new numbers |
+| Mon Dec 14 | No board: full mock exam with Claude, then go over mistakes |
+| **Tue Dec 15** | **Final exam** |
+
 ## The method: I do, we do, you do (about 15 min per lesson)
 
 This is the standard way teachers introduce a skill ("gradual release").
@@ -30,7 +42,7 @@ Tips:
 
 ---
 
-## Friday: Topic 1 (Solving equations and inequalities)
+## Topic 1 (Solving equations and inequalities)
 
 ### 1-1 Operations with real numbers
 **Board:** a nested picture: Real numbers → Rational (Integers → Whole → Natural) and, separately, Irrational.
@@ -71,7 +83,7 @@ Closure: rational + irrational = irrational; rational × irrational (not 0) = ir
 
 ---
 
-## Saturday: Topic 2 (Linear equations)
+## Topic 2 (Linear equations)
 
 ### 2-1 Slope-intercept form, y = mx + b
 **Board:** draw a slope triangle: m = rise / run = (y₂ − y₁)/(x₂ − x₁). Draw four small lines: up = positive, down = negative, flat = 0, vertical = undefined. b is where the line crosses the y-axis.
@@ -95,7 +107,7 @@ Closure: rational + irrational = irrational; rational × irrational (not 0) = ir
 
 ---
 
-## Sunday: Topics 3 and 4
+## Topics 3 and 4 (Topic 3 = FUNCTIONS, the priority)
 
 ### 3-1 Relations and functions
 **Board:** a mapping diagram (inputs oval → outputs oval). "Each input gets exactly ONE output." Draw the vertical line test on two graphs: a line (passes) and a sideways U (fails).

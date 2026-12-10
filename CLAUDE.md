@@ -16,7 +16,11 @@ class's online textbook, which looks like Savvas enVision Algebra 1):
 - NOT important: **word problems**
 
 So: quiz vocab often, have her solve and check with Desmos, and keep word
-problems to a minimum. Problems should be mostly straight equations, graphs
+problems to a minimum.
+
+**The girls said functions (Topic 3) is what they most need help with.**
+When she doesn't name a topic, default to functions. In mock exams, give
+Topic 3 about a third of the questions. Problems should be mostly straight equations, graphs
 and tables.
 
 **The target is 78% or higher.** In past years Bryant used 78% on the
