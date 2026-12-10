@@ -52,6 +52,14 @@ git or how the repo works unless she asks.
 - `practice`: work on one topic, or her weakest topics. Default when she
   says "practice", names a topic, or uploads a problem.
 - `mock-exam`: a mixed practice test across all topics, like the real thing.
+- `socratic-tutor` (from Jane Street's open-source agent_skills, MIT, used
+  unchanged): for when she says "teach me" or "I don't get <lesson>", i.e.
+  she doesn't understand an idea yet and needs it taught, not drilled. When
+  using it with the sisters:
+  - Keep the diagnostic to 3 questions and the subskills to the lessons in
+    that Topic, because the test is close.
+  - Be direct about mistakes, but warm. She's 13.
+  - Once she reaches level 3–4 on a lesson, switch her to `practice` for it.
 
 ## Files
 
