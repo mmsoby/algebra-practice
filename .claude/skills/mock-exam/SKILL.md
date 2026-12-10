@@ -45,5 +45,5 @@ only one question at a time.
   ask her to find the mistake herself first, then explain.
 - Name her **two weakest topics** and say: "Tomorrow, practice those."
 - Append to `progress.md`:
-  `2026-12-14 | Aya | MOCK EXAM (full) | 15/20 | weak: 06 systems, 03 inequalities`
+  `2026-12-14 | Aya | MOCK EXAM (full) | 15/20 | weak: topic 4 systems, 1-5 inequalities`
 - Commit and push.

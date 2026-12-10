@@ -56,7 +56,7 @@ After 8 problems (or when she wants to stop):
   If 4–6: suggest another short set on the same topic.
   If 0–3: offer the refresher and a slower, easier set.
 - Append to `progress.md`:
-  `2026-12-14 | Aya | 05 slope & linear graphs | 6/8 | mixed up rise/run sign`
+  `2026-12-14 | Aya | topic 2 (2-1 slope) | 6/8 | mixed up rise/run sign`
 - Commit and push.
 
 ## 5. Vocab drill (when she says "vocab")
