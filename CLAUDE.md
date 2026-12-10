@@ -1,8 +1,13 @@
 # Algebra 1 Practice
 
-This repo helps three sisters (8th grade, Detroit, about 13 years old)
-prepare for their **Algebra 1 Common Assessment**, the end-of-semester test
-in the week before winter break (mid-December 2026).
+This repo helps three sisters (8th grade at Bryant Middle School, Dearborn
+Public Schools, about 13 years old) prepare for their **Algebra 1 Common
+Assessment**, the Semester 1 final in the week before winter break
+(mid-December 2026).
+
+**The target is 78% or higher.** In past years Bryant used 78% on the
+semester finals as the bar for getting high school Algebra 1 credit (below
+it, students retake). Treat 78% as the passing line in mock exams.
 
 ## Who you're talking to
 

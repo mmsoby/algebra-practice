@@ -1,5 +1,7 @@
 # Study plan: Algebra 1 Common Assessment (week of Dec 14, 2026)
 
+Goal: **78% or higher** (Bryant's bar for high school Algebra 1 credit).
+
 About 30–40 minutes a day. Each day, open Claude Code on this repo and say
 what the day says. If a day is missed, just do the next one; skip Day 5 if
 short on time, never Day 6.

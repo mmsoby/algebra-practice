@@ -33,7 +33,9 @@ only one question at a time.
 
 ## 4. Results
 
-- Score, e.g. "15/20 (75%)".
+- Score, e.g. "15/20 (75%)", and whether that's above the 78% target. If
+  it's below, say how many more right answers would get her there
+  ("one more right answer = 80%").
 - A short table: each topic, how many right out of how many.
 - Go through the questions she missed **one at a time**: show her answer,
   ask her to find the mistake herself first, then explain.
