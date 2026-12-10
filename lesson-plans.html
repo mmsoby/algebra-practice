@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra 1 lesson plans</title>
+<meta name="claude:search" content="A click-through set of whiteboard lesson plans for an Algebra 1 semester exam, one screen per lesson. Each lesson has a short teacher plan (what to write on the board, I do, we do, mistakes to watch for, vocab, a Desmos tip) and ten practice questions with answers that reveal on click. Looks like a classroom whiteboard with marker colours. Also a study guide, review deck or teacher's answer key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a teacher's prep sheet, calm and quick to scan
+   IDEA a classroom whiteboard with marker colours, one lesson per board
+   PICTURE the board panel: exactly what to write, in marker handwriting
+   COLOUR white board ground, blue marker leads, red for mistakes, green for answers; slate board at night
+   TYPE Patrick Hand (marker) for board and titles + Atkinson Hyperlegible for text
+   LAYOUT lesson strip on top; board left with the plan right; ten questions below; prev/next */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#121916);--board:light-dark(#ffffff,#1b2622);--frame:light-dark(#c9ccd0,#3a4843);--ink:light-dark(#16191d,#e9efe9);--soft:light-dark(#5b626b,#a3b1aa);--blue:light-dark(#1b47c9,#8fb0ff);--red:light-dark(#c8202b,#ff8a8a);--green:light-dark(#137a3e,#7fdc9f);--tint:light-dark(#eef2fd,#1f2c3f);--line:light-dark(#e3e5e8,#2c3a35)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--blue);color:#fff}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding-block:14px}
+header.top h1{font:700 24px/1.1 "Patrick Hand",cursive;margin:0}
+header.top .due{font-size:15px;white-space:nowrap}
+nav.strip{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.strip .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+nav.strip a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--frame);color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+nav.strip a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.strip a .star{color:var(--red);font-weight:700}
+nav.strip a.on .star{color:inherit}
+nav.strip .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
+main{padding-block:36px 48px}
+.head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:16px}
+.head h2{font:700 clamp(30px,4.4vw,46px)/1.05 "Patrick Hand",cursive;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.head .tag{font-size:15px;color:var(--soft)}
+.prio{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:700}
+.goal{font-size:19px;margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.board{background:var(--board);border:10px solid var(--frame);border-radius:10px;padding:18px 20px 22px;box-shadow:0 2px 0 var(--frame);position:relative}
+.board::after{content:"";position:absolute;left:24px;bottom:-18px;width:90px;height:8px;border-radius:4px;background:var(--frame)}
+.board h3,.plan h3{font:700 15px/1.2 "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin:0 0 8px}
+.board pre{margin:0;white-space:pre-wrap;font:400 21px/1.45 "Patrick Hand",cursive;color:var(--blue)}
+.board pre b{color:var(--red);font-weight:700}
+.plan{display:grid;gap:12px}
+.step{background:var(--board);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.step p{margin:0}
+.step .k{font-weight:700}
+.step.watch{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.step.watch .k{color:var(--red)}
+.step ul{margin:4px 0 0;padding-left:20px}
+.math{font-family:"Patrick Hand",cursive;font-size:19px;color:var(--blue)}
+.ans{color:var(--green);font-weight:700}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vocab span{background:var(--tint);border-radius:6px;padding:2px 9px;font-size:15px}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:34px 0 12px}
+.qhead h3{font:700 28px/1.1 "Patrick Hand",cursive;margin:0}
+.qhead p{margin:0;color:var(--soft);font-size:15px;flex-basis:100%}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--frame);background:var(--board);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+ol.qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:q}
+ol.qs li{counter-increment:q;background:var(--board);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 58px;position:relative;display:flex;flex-direction:column;gap:8px}
+ol.qs li::before{content:counter(q);position:absolute;left:14px;top:10px;font:700 26px/1 "Patrick Hand",cursive;color:var(--blue)}
+ol.qs .q{font-size:18px}
+ol.qs .show{align-self:flex-start;min-height:40px;padding:6px 12px;font-size:15px}
+ol.qs .a{display:none;color:var(--green);font-weight:700;border-top:1px dashed var(--line);padding-top:8px}
+ol.qs li.open .a{display:block}
+ol.qs li.open .show{display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.pager button{min-width:10em}
+.week table{width:100%;border-collapse:collapse;background:var(--board);border-radius:10px;overflow:hidden}
+.week th,.week td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.week th{font-size:15px;color:var(--soft)}
+.week td:first-child{white-space:nowrap;font-weight:700}
+.week a{color:var(--blue)}
+.week .test td{color:var(--red);font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}ol.qs{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board pre{font-size:19px}.week th,.week td{padding:8px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Algebra 1 lesson plans</h1><span class="due">Final exam: Tuesday, Dec 15 · goal 78%+</span></div></header>
+<nav class="strip" aria-label="Lessons"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main" tabindex="-1"></main>
+<script>
+{
+const L = [
+{id:'1-1',t:1,name:'Operations with real numbers',goal:'Tell what kind of number something is, and use the closure rules.',
+board:`REAL NUMBERS
+ Rational = can be a fraction
+   (decimal ends or repeats)
+   Integers  … −2, −1, 0, 1, 2 …
+   Whole     0, 1, 2 …
+   Natural   1, 2, 3 …
+ Irrational = can't be a fraction
+   (never ends, never repeats)
+   π, √2, √7
+
+rational + irrational = <b>irrational</b>
+rational × irrational = <b>irrational</b> (not × 0)`,
+ido:'Sort 7, −3, 0.5, 1/3, √9, √7, π out loud. √9 = 3, so it\'s natural. √7 and π are irrational. Everything else is rational.',
+wedo:['Is 5 + √2 rational or irrational? And √16?','5 + √2 is irrational (rational + irrational). √16 = 4, so rational.'],
+watch:['Calling √9 or √16 irrational because of the √. Simplify first.','Thinking 0.333… is irrational. It repeats, so it\'s 1/3.'],
+vocab:['rational','irrational','integer','whole','natural','closure'],
+desmos:'Type sqrt(7) to show the decimal never stops; sqrt(9) gives exactly 3.',
+qs:[['Classify √49.','√49 = 7: natural, whole, integer, rational'],['Classify −12.','Integer, rational'],['Classify 0.75.','Rational (it\'s 3/4)'],['Classify √11.','Irrational'],['Is 0.444… (repeating) rational?','Yes. It repeats; it equals 4/9'],['Is 6 + √5 rational or irrational?','Irrational (rational + irrational)'],['Is 3 · (2/5) rational or irrational?','Rational (6/5)'],['Is −2π rational or irrational?','Irrational (nonzero rational × irrational)'],['Evaluate −4² + (−4)².','−16 + 16 = 0'],['True or false: irrational + irrational is always irrational.','False. √2 + (−√2) = 0, which is rational']]},
+{id:'1-2',t:1,name:'Solving linear equations',goal:'Solve multi-step equations in the right order, and check the answer.',
+board:`1. Distribute
+2. Combine like terms
+3. Undo + and −
+4. Undo × and ÷
+5. CHECK: plug it back in
+
+3(x + 2) − x = 14
+3x + 6 − x = 14
+2x + 6 = 14
+2x = 8
+x = 4`,
+ido:'Solve 3(x + 2) − x = 14, saying each step. Check: 3(6) − 4 = 14 ✓',
+wedo:['5x − 2(x − 4) = 23','5x − 2x + 8 = 23 → 3x = 15 → x = 5'],
+watch:['−2(x − 4) written as −2x − 8. It\'s +8 (negative × negative).','Distributing to the first term only.','Doing a step to one side only.'],
+vocab:['coefficient','constant','like terms','solution'],
+desmos:'Type y = 3(x+2) − x and y = 14. The lines cross at x = 4.',
+qs:[['x + 9 = 4','x = −5'],['4x = −28','x = −7'],['3x − 5 = 16','x = 7'],['x/5 + 2 = 6','x = 20'],['2(x + 4) = 18','x = 5'],['6x − 2x + 3 = 23','x = 5'],['−3(x − 2) = 21','x − 2 = −7 → x = −5'],['4(2x − 1) − 3x = 31','5x − 4 = 31 → x = 7'],['(2/3)x − 1 = 7','(2/3)x = 8 → x = 12'],['1.2x + 0.8 = 4.4','1.2x = 3.6 → x = 3']]},
+{id:'1-3',t:1,name:'Variables on both sides',goal:'Solve with x on both sides, and spot "no solution" and "identity".',
+board:`Move x's to one side,
+numbers to the other.
+
+3 possible endings:
+ x = 9     → one solution
+ 6 = 6     → <b>identity</b>: infinitely many
+ 1 = 5     → <b>no solution</b>`,
+ido:'4(x − 3) = 2x + 6 → 4x − 12 = 2x + 6 → 2x = 18 → x = 9',
+wedo:['2(x + 3) = 2x + 6 and 2x + 1 = 2x + 5','First: 6 = 6, infinitely many solutions. Second: 1 = 5, no solution.'],
+watch:['Writing "x = 0" when the x\'s cancel. It\'s identity or no solution.','Moving a term without changing its sign.'],
+vocab:['identity','no solution','infinitely many solutions'],
+desmos:'Graph each side as a line. Parallel lines = no solution. Same line = identity.',
+qs:[['5x + 2 = 3x + 10','x = 4'],['7x − 4 = 2x + 21','x = 5'],['9 − x = 2x − 9','18 = 3x → x = 6'],['3(x + 1) = x + 11','2x = 8 → x = 4'],['4(x − 2) = 2(x + 5)','4x − 8 = 2x + 10 → x = 9'],['6x + 5 = 6x − 3','5 = −3 → no solution'],['2(3x − 4) = 6x − 8','−8 = −8 → infinitely many (identity)'],['−2(x + 3) = 4x + 18','−6x = 24 → x = −4'],['(1/2)(8x + 6) = 3x + 10','4x + 3 = 3x + 10 → x = 7'],['What number k makes 3x + 4 = 3x + k have infinitely many solutions?','k = 4']]},
+{id:'1-4',t:1,name:'Literal equations and formulas',goal:'Solve a formula for a different letter.',
+board:`Solve for a letter the same way
+you solve for x.
+Every other letter = just a number.
+
+A = ½bh   (solve for h)
+2A = bh
+h = 2A / b`,
+ido:'A = ½bh for h. Multiply by 2, then divide by b.',
+wedo:['4x − 2y = 10, solve for y','−2y = 10 − 4x → y = 2x − 5'],
+watch:['Dividing only one term: (10 − 4x) ÷ (−2) must divide BOTH terms.'],
+vocab:['literal equation','formula'],
+desmos:'Check with numbers instead: b = 4, h = 3 gives A = 6, and 2(6)/4 = 3 ✓',
+qs:[['d = rt, solve for t','t = d / r'],['A = lw, solve for w','w = A / l'],['P = 2l + 2w, solve for l','l = (P − 2w) / 2'],['y = mx + b, solve for b','b = y − mx'],['y = mx + b, solve for m','m = (y − b) / x'],['3x + y = 9, solve for y','y = −3x + 9'],['2x + 5y = 20, solve for y','y = −(2/5)x + 4'],['6x − 3y = 12, solve for y','y = 2x − 4'],['C = (5/9)(F − 32), solve for F','F = (9/5)C + 32'],['V = (1/3)Bh, solve for h','h = 3V / B']]},
+{id:'1-5',t:1,name:'Inequalities in one variable',goal:'Solve inequalities, flip when needed, and graph them.',
+board:`Same steps as equations.
+
+× or ÷ by a NEGATIVE
+→ <b>FLIP the sign</b>
+
+○ open:   &lt;  &gt;
+● closed: ≤  ≥
+
+−3x + 5 &gt; 17
+−3x &gt; 12
+x &lt; −4   ○ at −4, arrow left`,
+ido:'−3x + 5 > 17. Point at the moment you divide by −3 and flip.',
+wedo:['6 > −2x','Same as −2x < 6. Divide by −2, flip: x > −3. Open circle, arrow right.'],
+watch:['Forgetting to flip.','Flipping when dividing by a positive, just because a number is negative: 3x > −12 → x > −4.','Open vs closed circle.'],
+vocab:['inequality','solution set'],
+desmos:'Type −3x + 5 > 17 to see the shaded side.',
+qs:[['x + 6 > 2','x > −4 (open, right)'],['3x ≤ 18','x ≤ 6 (closed, left)'],['−5x < 20','x > −4 (flip; open, right)'],['x/(−2) ≥ 3','x ≤ −6 (flip; closed, left)'],['2x − 7 > 9','x > 8'],['4 − 3x ≥ 19','−3x ≥ 15 → x ≤ −5'],['5x + 2 < 3x − 8','2x < −10 → x < −5'],['−2(x − 4) ≤ 14','−2x ≤ 6 → x ≥ −3'],['3(x + 2) > 3x + 1','6 > 1 is always true → all real numbers'],['A graph has a closed circle at 2 and an arrow pointing left. Write the inequality.','x ≤ 2']]},
+{id:'2-1',t:2,name:'Slope-intercept form',goal:'Find slope, read and write y = mx + b, and graph it.',
+board:`slope m = rise / run
+      = (y₂ − y₁) / (x₂ − x₁)
+
+y = mx + b
+    m = slope
+    b = y-intercept (crosses y-axis)
+
+↗ positive   ↘ negative
+→ zero       ↑ undefined`,
+ido:'Slope from (2, 1) to (6, 9): 8/4 = 2. Then graph y = −2x + 3: start at 3 on the y-axis, down 2, right 1.',
+wedo:['Write the line with slope 1/2 and y-intercept −4.','y = ½x − 4'],
+watch:['Run over rise instead of rise over run.','Subtracting the points in different orders on top and bottom.','Using the x-intercept as b.','Horizontal (0) vs vertical (undefined).'],
+vocab:['slope','rate of change','y-intercept','x-intercept','slope-intercept form'],
+desmos:'Type y = −2x + 3 and click the line to see both intercepts.',
+qs:[['Slope and y-intercept of y = 4x − 7','m = 4, b = −7'],['Slope and y-intercept of y = −x + 2','m = −1, b = 2'],['Slope through (1, 2) and (3, 8)','6/2 = 3'],['Slope through (−2, 5) and (2, −3)','−8/4 = −2'],['Slope through (0, 4) and (6, 1)','−3/6 = −1/2'],['Slope of y = 5? Slope of x = 3?','y = 5: 0 (horizontal). x = 3: undefined (vertical)'],['Write the line with slope 3 and y-intercept −2.','y = 3x − 2'],['Write the line through (0, 6) and (3, 0).','m = −2 → y = −2x + 6'],['How do you graph y = (2/3)x − 1?','Start at (0, −1), up 2, right 3 → (3, 1)'],['Write the line through (2, 7) with slope 3.','7 = 3(2) + b → b = 1 → y = 3x + 1']]},
+{id:'2-2',t:2,name:'Point-slope form',goal:'Write a line from a point and a slope, or from two points.',
+board:`y − y₁ = m(x − x₁)
+     point (x₁, y₁), slope m
+
+(1, 3) and (4, 9)
+m = 6/3 = 2
+y − 3 = 2(x − 1)
+y = 2x + 1`,
+ido:'Through (1, 3) and (4, 9). Circle the two minus signs in the formula before plugging in.',
+wedo:['Slope −3 through (2, 5)','y − 5 = −3(x − 2) → y = −3x + 11'],
+watch:['Point (−2, 1) written as (x − 2). Minus a negative: it\'s (x + 2).','y₁ = −2 becomes y + 2.'],
+vocab:['point-slope form'],
+desmos:'Type both forms of the same line: they draw on top of each other.',
+qs:[['Point-slope form: slope 2 through (3, 5)','y − 5 = 2(x − 3)'],['Point-slope form: slope −4 through (1, −2)','y + 2 = −4(x − 1)'],['Point-slope form: slope 1/2 through (−6, 1)','y − 1 = ½(x + 6)'],['From y − 4 = 3(x + 2), name the slope and point.','m = 3, point (−2, 4)'],['Write y − 5 = 2(x − 3) in slope-intercept form.','y = 2x − 1'],['Write y + 2 = −4(x − 1) in slope-intercept form.','y = −4x + 2'],['Line through (2, 3) and (4, 11)','m = 4 → y = 4x − 5'],['Line through (−1, 6) and (3, −2)','m = −2 → y = −2x + 4'],['Line through (0, −3) and (5, 7)','m = 2 → y = 2x − 3'],['Which point is on y − 1 = 3(x − 2)? A (2, 1) B (1, 2) C (−2, −1) D (0, 1)','A (2, 1)']]},
+{id:'2-3',t:2,name:'Standard form',goal:'Use Ax + By = C: find intercepts and convert between forms.',
+board:`Ax + By = C
+ (integers, A positive)
+
+x-intercept: set y = 0
+y-intercept: set x = 0
+
+3x + 2y = 12
+y = 0 → x = 4   (4, 0)
+x = 0 → y = 6   (0, 6)`,
+ido:'3x + 2y = 12: cover up each term to get the intercepts, plot them, draw the line.',
+wedo:['Write y = 3x − 7 in standard form.','−3x + y = −7 → 3x − y = 7'],
+watch:['Leaving fractions or a negative A in standard form.','Mixing up which intercept is which.'],
+vocab:['standard form','x-intercept','y-intercept'],
+desmos:'Desmos graphs 3x + 2y = 12 as typed. Click it to check the intercepts.',
+qs:[['Intercepts of 2x + 3y = 6','(3, 0) and (0, 2)'],['Intercepts of 4x − y = 8','(2, 0) and (0, −8)'],['Intercepts of 5x + 2y = 20','(4, 0) and (0, 10)'],['Write y = 2x + 5 in standard form.','2x − y = −5'],['Write y = −3x + 4 in standard form.','3x + y = 4'],['Write y = (1/2)x − 3 in standard form.','x − 2y = 6'],['Write 3x + 4y = 12 in slope-intercept form.','y = −(3/4)x + 3'],['Slope of 2x − 5y = 10','y = (2/5)x − 2 → slope 2/5'],['Standard form of the line through (0, 4) and (2, 0)','y = −2x + 4 → 2x + y = 4'],['Is (3, −1) on 2x + 5y = 1?','Yes: 6 − 5 = 1']]},
+{id:'3-1',t:3,p:1,name:'Relations and functions',goal:'Decide if a relation is a function, and find the domain and range.',
+board:`RELATION = pairs (input, output)
+FUNCTION = each input has
+           EXACTLY ONE output
+
+Domain = inputs  (x)
+Range  = outputs (y)
+  D before R, like x before y
+
+Vertical line test:
+hits twice → <b>NOT a function</b>`,
+ido:'Vending machine: one button, one snack. {(1, 4), (2, 5), (1, 6)}: 1 has two outputs, not a function. {(1, 4), (2, 4), (3, 6)}: function; domain {1, 2, 3}, range {4, 6}. Then slide a ruler across a line ✓, a U ✓, a circle ✗, a sideways U ✗.',
+wedo:['Table x: −1, 0, 1, 2 and y: 3, 3, 5, 7. Function? Domain? Range?','Function. Domain {−1, 0, 1, 2}. Range {3, 5, 7}.'],
+watch:['"Two inputs share an output, so not a function." Wrong: that\'s fine.','Swapping domain and range.','Writing a repeated value twice in the range.'],
+vocab:['relation','function','domain','range','independent variable','dependent variable','vertical line test','discrete','continuous'],
+desmos:'Plot (1, 4) and (1, 6) on two lines: the points stack vertically, so it\'s not a function.',
+qs:[['{(1, 2), (2, 4), (3, 6)}: function? Domain and range?','Function. D {1, 2, 3}, R {2, 4, 6}'],['{(4, 1), (4, 3), (5, 2)}: function?','No. Input 4 has two outputs'],['{(−1, 5), (0, 5), (1, 5)}: function? Domain and range?','Function. D {−1, 0, 1}, R {5}'],['Table x: 2, 3, 3, 4 and y: 1, 5, 7, 9. Function?','No. x = 3 has two outputs'],['Mapping: a → 1, b → 1, c → 2. Function?','Yes. Each input has one output'],['Is the vertical line x = 4 a function?','No. It fails the vertical line test'],['Is the horizontal line y = 4 a function?','Yes'],['Domain and range of (−2, 3), (0, 1), (2, 3), (4, −1)','D {−2, 0, 2, 4}, R {−1, 1, 3}'],['"Number of shirts bought → total cost": which is independent? Discrete or continuous?','Shirts is independent, cost is dependent. Discrete'],['Student → birthday: function? Birthday → student: function?','First yes. Second no: two students can share a birthday']]},
+{id:'3-2',t:3,p:1,name:'Linear functions',goal:'Use function notation, and write linear functions from tables and points.',
+board:`f(x) = mx + b   same as y = mx + b
+
+f(3)      → PLUG IN 3
+f(x) = 8  → SOLVE for x
+
+From a table:
+ b = y when x = 0 (start)
+ m = change in y ÷ change in x`,
+ido:'f(x) = 3x − 4. f(−2) = 3(−2) − 4 = −10. f(x) = 8 → 3x − 4 = 8 → x = 4.',
+wedo:['Table x: 0, 1, 2 and y: 5, 8, 11. Write the function.','Start 5, goes up 3 each time → f(x) = 3x + 5'],
+watch:['Reading f(x) as "f times x".','Mixing up "find f(4)" (plug in) with "f(x) = 4" (solve).','A table where x jumps by 2: divide the change in y by 2.'],
+vocab:['function notation','linear function','rate of change','initial value'],
+desmos:'Type f(x) = 3x − 4, then on the next line f(−2). Desmos shows −10.',
+qs:[['f(x) = 2x + 3. Find f(4).','11'],['f(x) = 2x + 3. Find f(−5).','−7'],['g(x) = −3x + 1. Find g(0) and g(2).','g(0) = 1, g(2) = −5'],['f(x) = 4x − 6. Solve f(x) = 10.','4x = 16 → x = 4'],['h(x) = −2x + 9. Solve h(x) = −3.','−2x = −12 → x = 6'],['x: 0, 1, 2, 3 and y: 1, 4, 7, 10. Linear? Write it.','Yes, +3 each time → f(x) = 3x + 1'],['x: 0, 1, 2, 3 and y: 1, 2, 4, 8. Linear?','No. It doubles instead of adding the same amount'],['x: 0, 2, 4 and y: 10, 6, 2. Write the function.','Slope −4/2 = −2 → f(x) = −2x + 10'],['Write the linear function through (1, 5) and (3, 11).','m = 3, b = 2 → f(x) = 3x + 2'],['Tutoring costs f(x) = 15x + 20 for x hours. Find f(3). What do 15 and 20 mean?','f(3) = 65. $15 per hour (slope), $20 starting fee (y-intercept)']]},
+{id:'4',t:4,name:'Systems of equations',goal:'Solve a system by graphing, substitution and elimination, and say how many solutions.',
+board:`Solution = the point that works
+in BOTH = where the lines cross
+
+Graph | Substitution | Elimination
+
+Parallel lines → <b>no solution</b>
+Same line      → <b>infinitely many</b>`,
+ido:'Substitution: y = 2x + 1 and x + y = 10 → x + 2x + 1 = 10 → x = 3, y = 7 → (3, 7).',
+wedo:['Elimination: 3x + 2y = 16 and x − 2y = 0','Add: 4x = 16 → x = 4 → y = 2 → (4, 2)'],
+watch:['Finding x and stopping.','Writing the answer as (y, x).','A sign error when subtracting equations.','Checking in only one equation.'],
+vocab:['system of equations','solution of a system','substitution','elimination','consistent','inconsistent'],
+desmos:'Type both equations and click where they cross.',
+qs:[['Is (2, 3) a solution of x + y = 5 and 2x − y = 1?','Yes: 5 = 5 and 1 = 1'],['Is (1, 4) a solution of y = 2x + 2 and x + y = 6?','No: first works, but 1 + 4 = 5, not 6'],['Solve y = x + 3 and y = −x + 7 (try Desmos).','(2, 5)'],['Substitution: y = 3x and x + y = 12','4x = 12 → (3, 9)'],['Substitution: x = y − 1 and 2x + 3y = 13','5y − 2 = 13 → y = 3 → (2, 3)'],['Elimination: x + y = 10 and x − y = 4','2x = 14 → (7, 3)'],['Elimination: 2x + 3y = 12 and −2x + y = −4','4y = 8 → y = 2 → (3, 2)'],['3x + 2y = 11 and x + y = 4','Multiply the second by 2, subtract: x = 3 → (3, 1)'],['How many solutions: y = 2x + 1 and y = 2x − 3?','None. Same slope, different intercepts: parallel'],['How many solutions: 2x + 4y = 8 and x + 2y = 4?','Infinitely many. The first is the second times 2: same line']]}
+];
+const T = {1:'Topic 1: Equations and inequalities',2:'Topic 2: Linear equations',3:'Topic 3: Linear functions',4:'Topic 4: Systems'};
+const plain = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const nav = document.getElementById('nav'), main = document.getElementById('main');
+const ids = ['plan', ...L.map(l => 'l-' + l.id)];
+
+nav.innerHTML = '<a href="#plan" data-id="plan">Week plan</a><span class="sep"></span>' + L.map((l,i) =>
+  (i && L[i-1].t !== l.t ? '<span class="sep"></span>' : '') +
+  `<a href="#l-${l.id}" data-id="l-${l.id}">${l.p ? '<span class="star">★</span>' : ''}${l.id === '4' ? 'Topic 4' : l.id} ${plain(l.name)}</a>`).join('');
+
+const link = id => { const l = L.find(x => x.id === id); return `<a href="#l-${id}">${id === '4' ? 'Topic 4' : id} ${plain(l.name)}</a>`; };
+
+function week() {
+  return `<div class="head"><h2>The week</h2><span class="tag">Functions first: that's what they asked for help with</span></div>
+  <div class="week scroll"><table class="stack"><thead><tr><th>Day</th><th>On the whiteboard</th><th>Then they tell Claude</th></tr></thead><tbody>
+  <tr><td>Thu Dec 10</td><td>${link('3-1')}</td><td>"practice 3-1"</td></tr>
+  <tr><td>Fri Dec 11</td><td>${link('2-1')}, then ${link('3-2')}</td><td>"practice 3-2", "practice 2-1"</td></tr>
+  <tr><td>Sat Dec 12</td><td>${link('2-2')}, ${link('2-3')}, quick Topic 1 review (${['1-1','1-2','1-3','1-4','1-5'].map(i=>`<a href="#l-${i}">${i}</a>`).join(', ')}: one example each)</td><td>"practice topic 2", "practice topic 1"</td></tr>
+  <tr><td>Sun Dec 13</td><td>${link('4')}, then functions again with new numbers</td><td>"practice topic 4", "practice topic 3", "vocab"</td></tr>
+  <tr><td>Mon Dec 14</td><td>No board. Go over their mock exam mistakes.</td><td>"mock exam, full"</td></tr>
+  <tr class="test"><td>Tue Dec 15</td><td colspan="2">Final exam</td></tr></tbody></table></div>
+  <div class="cols">
+   <div class="step"><p class="k">Each lesson, about 15 minutes</p><ul><li><b>I do:</b> you solve one on the board, out loud</li><li><b>We do:</b> they tell you each step</li><li><b>You do:</b> questions 1–4 alone, everyone shows at once</li><li><b>Check:</b> one explains to the others</li></ul></div>
+   <div class="step"><p class="k">Teacher's notes on the calendar</p><ul><li>Important: <b>vocab</b> and <b>Desmos</b></li><li>Not important: word problems</li></ul></div>
+   <div class="step"><p class="k">Using the questions</p><ul><li>1–4: the "you do"</li><li>5–8: harder, if they got 1–4</li><li>9–10: the tricky ones</li></ul></div>
+  </div>`;
+}
+
+function lesson(l, i) {
+  return `<div class="head"><h2>${l.id === '4' ? '' : l.id + ' '}${plain(l.name)}</h2><span class="tag">${T[l.t]}</span>${l.p ? '<span class="prio">Priority</span>' : ''}</div>
+  <p class="goal"><b>Goal:</b> ${plain(l.goal)}</p>
+  <div class="grid">
+   <section class="board" aria-label="Write on the board"><h3>Write on the board</h3><pre>${l.board}</pre></section>
+   <section class="plan">
+    <div class="step"><p><span class="k">I do</span> (you, out loud): ${plain(l.ido)}</p></div>
+    <div class="step"><p><span class="k">We do</span> (they tell you each step): <span class="math">${plain(l.wedo[0])}</span></p><p class="ans">${plain(l.wedo[1])}</p></div>
+    <div class="step watch"><p class="k">Watch for</p><ul>${l.watch.map(w => `<li>${plain(w)}</li>`).join('')}</ul></div>
+    <div class="step"><p class="k">Vocab: have them say each one</p><div class="vocab">${l.vocab.map(v => `<span>${plain(v)}</span>`).join('')}</div></div>
+    <div class="step"><p><span class="k">Desmos:</span> ${plain(l.desmos)}</p></div>
+   </section>
+  </div>
+  <div class="qhead"><h3>10 questions</h3><div><button class="primary" data-all="1">Show all answers</button> <button data-all="0">Hide all</button></div><p>1–4 are the "you do". Read one out, they solve on paper, then click to check.</p></div>
+  <ol class="qs">${l.qs.map(q => `<li><span class="q math">${plain(q[0])}</span><button class="show">Show answer</button><span class="a">${plain(q[1])}</span></li>`).join('')}</ol>`;
+}
+
+function render() {
+  let id = location.hash.slice(1);
+  if (!ids.includes(id)) id = 'plan';
+  const i = ids.indexOf(id);
+  main.innerHTML = (id === 'plan' ? week() : lesson(L[i-1], i)) +
+    `<div class="pager"><button data-go="${i-1}" ${i ? '' : 'disabled'}>← ${i ? (i === 1 ? 'Week plan' : 'Previous') : 'Previous'}</button><button class="primary" data-go="${i+1}" ${i < ids.length-1 ? '' : 'disabled'}>Next →</button></div>`;
+  for (const a of nav.querySelectorAll('a')) {
+    const on = a.dataset.id === id;
+    a.classList.toggle('on', on);
+    if (on) a.scrollIntoView({block:'nearest', inline:'center'});
+  }
+  window.scrollTo(0, 0);
+}
+
+main.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('show')) b.parentElement.classList.add('open');
+  if (b.dataset.all) main.querySelectorAll('ol.qs li').forEach(li => li.classList.toggle('open', b.dataset.all === '1'));
+  if (b.dataset.go) location.hash = ids[+b.dataset.go];
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  const i = Math.max(0, ids.indexOf(location.hash.slice(1)));
+  if (e.key === 'ArrowRight' && i < ids.length-1) location.hash = ids[i+1];
+  if (e.key === 'ArrowLeft' && i > 0) location.hash = ids[i-1];
+});
+window.addEventListener('hashchange', render);
+render();
+}
+</script>
+</body>
+</html>
