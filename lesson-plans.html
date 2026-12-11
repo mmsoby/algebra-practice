@@ -44,6 +44,15 @@ main{padding-block:36px 48px}
 .board h3,.plan h3{font:700 15px/1.2 "Atkinson Hyperlegible",sans-serif;color:var(--soft);margin:0 0 8px}
 .board pre{margin:0;white-space:pre-wrap;font:400 21px/1.45 "Patrick Hand",cursive;color:var(--blue)}
 .board pre b{color:var(--red);font-weight:700}
+.extra{margin-top:28px}
+.ops{display:flex;flex-wrap:wrap;gap:18px 34px;font:400 21px/1.3 "Patrick Hand",cursive;color:var(--blue)}
+.ops table{border-collapse:collapse}
+.ops th,.ops td{border:2px solid color-mix(in srgb,var(--blue) 35%,transparent);padding:6px 14px;text-align:center}
+.ops th{font-weight:700}
+.ops td.e{color:var(--red);font-weight:700}
+.ops caption{font-size:24px;font-weight:700;text-align:left;padding-bottom:4px}
+.extra .note{font:400 19px/1.45 "Patrick Hand",cursive;color:var(--blue);margin:14px 0 0}
+.extra .note b{color:var(--red)}
 .plan{display:grid;gap:12px}
 .step{background:var(--board);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .step p{margin:0}
@@ -102,8 +111,15 @@ board:`REAL NUMBERS
    (never ends, never repeats)
    π, √2, √7
 
-rational + irrational = <b>irrational</b>
-rational × irrational = <b>irrational</b> (not × 0)`,
+Adding and multiplying: see the tables below`,
+extra:`<div class="ops">
+<table><caption>Adding (+)</caption><tr><th>+</th><th>Rational</th><th>Irrational</th></tr><tr><th>Rational</th><td>Rational</td><td>Irrational</td></tr><tr><th>Irrational</th><td>Irrational</td><td class="e">Either</td></tr></table>
+<table><caption>Multiplying (×)</caption><tr><th>×</th><th>Rational</th><th>Irrational</th></tr><tr><th>Rational</th><td>Rational</td><td>Irrational*</td></tr><tr><th>Irrational</th><td>Irrational*</td><td class="e">Either</td></tr></table>
+</div>
+<p class="note">* unless the rational number is 0: 0 × √2 = 0<br>
+<b>Either:</b> √2 + (−√2) = 0 is rational, √2 + √3 is irrational.<br>
+√2 · √2 = 2 is rational, √2 · √3 = √6 is irrational.<br>
+Rational with rational stays rational. One irrational makes it irrational. Two irrationals: <b>could go either way</b>.</p>`,
 ido:'Sort 7, −3, 0.5, 1/3, √9, √7, π out loud. √9 = 3, so it\'s natural. √7 and π are irrational. Everything else is rational.',
 wedo:['Is 5 + √2 rational or irrational? And √16?','5 + √2 is irrational (rational + irrational). √16 = 4, so rational.'],
 watch:['Calling √9 or √16 irrational because of the √. Simplify first.','Thinking 0.333… is irrational. It repeats, so it\'s 1/3.'],
@@ -127,7 +143,7 @@ wedo:['5x − 2(x − 4) = 23','5x − 2x + 8 = 23 → 3x = 15 → x = 5'],
 watch:['−2(x − 4) written as −2x − 8. It\'s +8 (negative × negative).','Distributing to the first term only.','Doing a step to one side only.'],
 vocab:['coefficient','constant','like terms','solution'],
 desmos:'Type y = 3(x+2) − x and y = 14. The lines cross at x = 4.',
-qs:[['x + 9 = 4','x = −5'],['4x = −28','x = −7'],['3x − 5 = 16','x = 7'],['x/5 + 2 = 6','x = 20'],['2(x + 4) = 18','x = 5'],['6x − 2x + 3 = 23','x = 5'],['−3(x − 2) = 21','x − 2 = −7 → x = −5'],['4(2x − 1) − 3x = 31','5x − 4 = 31 → x = 7'],['(2/3)x − 1 = 7','(2/3)x = 8 → x = 12'],['1.2x + 0.8 = 4.4','1.2x = 3.6 → x = 3']]},
+qs:[['−2(3x − 5) + 4x = 18','−6x + 10 + 4x = 18 → −2x + 10 = 18 → −2x = 8 → x = −4'],['(x + 4)/3 = −5','x + 4 = −15 → x = −19'],['5 − (2x − 7) = 24','5 − 2x + 7 = 24 → 12 − 2x = 24 → −2x = 12 → x = −6'],['(3/4)x + 1/2 = 5','× 4: 3x + 2 = 20 → 3x = 18 → x = 6'],['3(x − 4) − 2(x + 1) = −9','3x − 12 − 2x − 2 = −9 → x − 14 = −9 → x = 5'],['x/2 + x/3 = 10','× 6: 3x + 2x = 60 → 5x = 60 → x = 12'],['−3(x − 2) = 21','x − 2 = −7 → x = −5'],['4(2x − 1) − 3x = 31','5x − 4 = 31 → x = 7'],['(2/3)x − 1 = 7','(2/3)x = 8 → x = 12'],['1.2x + 0.8 = 4.4','1.2x = 3.6 → x = 3']]},
 {id:'1-3',t:1,name:'Variables on both sides',goal:'Solve with x on both sides, and spot "no solution" and "identity".',
 board:`Move x's to one side,
 numbers to the other.
@@ -141,21 +157,21 @@ wedo:['2(x + 3) = 2x + 6 and 2x + 1 = 2x + 5','First: 6 = 6, infinitely many sol
 watch:['Writing "x = 0" when the x\'s cancel. It\'s identity or no solution.','Moving a term without changing its sign.'],
 vocab:['identity','no solution','infinitely many solutions'],
 desmos:'Graph each side as a line. Parallel lines = no solution. Same line = identity.',
-qs:[['5x + 2 = 3x + 10','x = 4'],['7x − 4 = 2x + 21','x = 5'],['9 − x = 2x − 9','18 = 3x → x = 6'],['3(x + 1) = x + 11','2x = 8 → x = 4'],['4(x − 2) = 2(x + 5)','4x − 8 = 2x + 10 → x = 9'],['6x + 5 = 6x − 3','5 = −3 → no solution'],['2(3x − 4) = 6x − 8','−8 = −8 → infinitely many (identity)'],['−2(x + 3) = 4x + 18','−6x = 24 → x = −4'],['(1/2)(8x + 6) = 3x + 10','4x + 3 = 3x + 10 → x = 7'],['What number k makes 3x + 4 = 3x + k have infinitely many solutions?','k = 4']]},
+qs:[['3(2x − 5) − 4x = 5(x + 3)','6x − 15 − 4x = 5x + 15 → 2x − 15 = 5x + 15 → −3x = 30 → x = −10'],['0.4(5x − 10) = 1.5x + 2','2x − 4 = 1.5x + 2 → 0.5x = 6 → x = 12'],['(2/3)x − 4 = (1/2)x + 1','× 6: 4x − 24 = 3x + 6 → x = 30'],['(x − 3)/4 = (2x + 1)/6','Cross-multiply: 6(x − 3) = 4(2x + 1) → 6x − 18 = 8x + 4 → −2x = 22 → x = −11'],['4(2x + 1) − 3x = 5(x − 2) + 9','5x + 4 = 5x − 1 → 4 = −1 → no solution'],['−3(4 − x) + 2x = 8x − 2(x + 3)','−12 + 3x + 2x = 8x − 2x − 6 → 5x − 12 = 6x − 6 → x = −6'],['7 − 2(x − 4) = 3(x + 5) − 5x','15 − 2x = 15 − 2x → infinitely many (identity)'],['1.2(x + 5) = 0.8x − 2','1.2x + 6 = 0.8x − 2 → 0.4x = −8 → x = −20'],['What value of k makes 2(3x − k) = 6x + 10 have infinitely many solutions?','6x − 2k = 6x + 10 → −2k = 10 → k = −5'],['What value of a makes ax − 7 = 3(x + 2) have no solution? Then solve it when a = 5.','a = 3 (then −7 = 6). When a = 5: 5x − 7 = 3x + 6 → 2x = 13 → x = 6.5']]},
 {id:'1-4',t:1,name:'Literal equations and formulas',goal:'Solve a formula for a different letter.',
 board:`Solve for a letter the same way
 you solve for x.
 Every other letter = just a number.
 
-A = ½bh   (solve for h)
-2A = bh
-h = 2A / b`,
-ido:'A = ½bh for h. Multiply by 2, then divide by b.',
-wedo:['4x − 2y = 10, solve for y','−2y = 10 − 4x → y = 2x − 5'],
-watch:['Dividing only one term: (10 − 4x) ÷ (−2) must divide BOTH terms.'],
+A = ½h(a + b)   (solve for h)
+2A = h(a + b)
+h = 2A / (a + b)`,
+ido:'A = ½h(a + b) for h. Multiply both sides by 2, then divide by the whole (a + b). Keep (a + b) in brackets: it\'s one thing.',
+wedo:['3x − 4y = 12, solve for y','−4y = 12 − 3x → y = (3/4)x − 3'],
+watch:['Dividing only one term: (12 − 3x) ÷ (−4) must divide BOTH terms.','Losing the brackets: 2A / a + b is NOT 2A / (a + b).'],
 vocab:['literal equation','formula'],
-desmos:'Check with numbers instead: b = 4, h = 3 gives A = 6, and 2(6)/4 = 3 ✓',
-qs:[['d = rt, solve for t','t = d / r'],['A = lw, solve for w','w = A / l'],['P = 2l + 2w, solve for l','l = (P − 2w) / 2'],['y = mx + b, solve for b','b = y − mx'],['y = mx + b, solve for m','m = (y − b) / x'],['3x + y = 9, solve for y','y = −3x + 9'],['2x + 5y = 20, solve for y','y = −(2/5)x + 4'],['6x − 3y = 12, solve for y','y = 2x − 4'],['C = (5/9)(F − 32), solve for F','F = (9/5)C + 32'],['V = (1/3)Bh, solve for h','h = 3V / B']]},
+desmos:'Check with numbers instead: h = 3, a = 2, b = 5 gives A = 10.5, and 2(10.5) / (2 + 5) = 3 ✓',
+qs:[['A = ½h(a + b), solve for a','2A = h(a + b) → 2A/h = a + b → a = 2A/h − b'],['ax + b = c, solve for x','ax = c − b → x = (c − b) / a'],['5x − 2y = 8, solve for y','−2y = 8 − 5x → y = (5/2)x − 4'],['y − 3 = −2(x + 4), solve for y','y − 3 = −2x − 8 → y = −2x − 5'],['A = P + Prt, solve for r','A − P = Prt → r = (A − P) / (Pt)'],['S = 2πr² + 2πrh, solve for h','S − 2πr² = 2πrh → h = (S − 2πr²) / (2πr)'],['ax + by = c, solve for y','by = c − ax → y = (c − ax) / b'],['x/a + y/b = 1, solve for y','y/b = 1 − x/a → y = b − (b/a)x'],['A = πr² + πrs, solve for s','A − πr² = πrs → s = (A − πr²) / (πr)'],['A = s² + 2sl, solve for l','A − s² = 2sl → l = (A − s²) / (2s)']]},
 {id:'1-5',t:1,name:'Inequalities in one variable',goal:'Solve inequalities, flip when needed, and graph them.',
 board:`Same steps as equations.
 
@@ -165,15 +181,17 @@ board:`Same steps as equations.
 ○ open:   &lt;  &gt;
 ● closed: ≤  ≥
 
-−3x + 5 &gt; 17
-−3x &gt; 12
-x &lt; −4   ○ at −4, arrow left`,
-ido:'−3x + 5 > 17. Point at the moment you divide by −3 and flip.',
-wedo:['6 > −2x','Same as −2x < 6. Divide by −2, flip: x > −3. Open circle, arrow right.'],
-watch:['Forgetting to flip.','Flipping when dividing by a positive, just because a number is negative: 3x > −12 → x > −4.','Open vs closed circle.'],
-vocab:['inequality','solution set'],
-desmos:'Type −3x + 5 > 17 to see the shaded side.',
-qs:[['x + 6 > 2','x > −4 (open, right)'],['3x ≤ 18','x ≤ 6 (closed, left)'],['−5x < 20','x > −4 (flip; open, right)'],['x/(−2) ≥ 3','x ≤ −6 (flip; closed, left)'],['2x − 7 > 9','x > 8'],['4 − 3x ≥ 19','−3x ≥ 15 → x ≤ −5'],['5x + 2 < 3x − 8','2x < −10 → x < −5'],['−2(x − 4) ≤ 14','−2x ≤ 6 → x ≥ −3'],['3(x + 2) > 3x + 1','6 > 1 is always true → all real numbers'],['A graph has a closed circle at 2 and an arrow pointing left. Write the inequality.','x ≤ 2']]},
+3 − (2/5)(x + 4) ≤ (1/2)(x − 1) + x
+30 − 4(x + 4) ≤ 5(x − 1) + 10x    (× 10)
+14 − 4x ≤ 15x − 5
+−19x ≤ −19
+x ≥ 1   ● at 1, arrow right`,
+ido:'3 − (2/5)(x + 4) ≤ (1/2)(x − 1) + x. Multiply EVERY term by 10 first. Point at the moment you divide by −19 and flip. Then check: x = 1 gives 1 ≤ 1 ✓, x = 0 gives 1.4 ≤ −0.5 ✗.',
+wedo:['−5 ≤ 3 − 2(x + 1) < 9','Middle: 1 − 2x. Subtract 1 from all three parts: −6 ≤ −2x < 8. Divide by −2, flip BOTH signs: 3 ≥ x > −4, so −4 < x ≤ 3. Open circle at −4, closed at 3.'],
+watch:['Forgetting to flip, or flipping only one sign in a compound inequality.','Multiplying by the denominator but missing a term (the plain number or the lone x).','−4(x + 4) written as −4x + 16. It\'s −16.','Flipping when dividing by a positive, just because a number is negative: 3x > −12 → x > −4.','Open vs closed circle.'],
+vocab:['inequality','solution set','compound inequality'],
+desmos:'Type the inequality exactly as written to see the shaded side, then check the boundary point.',
+qs:[['−3(2x − 5) + 4 > 2x − 13','−6x + 19 > 2x − 13 → −8x > −32 → x < 4 (flip; open, left)'],['(x − 6)/4 ≥ (2x + 3)/3','× 12: 3x − 18 ≥ 8x + 12 → −5x ≥ 30 → x ≤ −6 (flip; closed, left)'],['0.6(5 − 2x) < 0.3x − 1.5','3 − 1.2x < 0.3x − 1.5 → −1.5x < −4.5 → x > 3 (flip; open, right)'],['2 − (3x − 7) ≤ 4(x + 1) − 2x + 10','9 − 3x ≤ 2x + 14 → −5x ≤ 5 → x ≥ −1 (flip; closed, right)'],['(2/3)x − 1/2 > (5/6)x + 1','× 6: 4x − 3 > 5x + 6 → −x > 9 → x < −9 (flip; open, left)'],['−7 < 5 − 3x ≤ 14','−12 < −3x ≤ 9 → flip both: 4 > x ≥ −3 → −3 ≤ x < 4'],['1 ≤ (2x + 4)/(−2) < 5','× (−2), flip both: −2 ≥ 2x + 4 > −10 → −6 ≥ 2x > −14 → −7 < x ≤ −3'],['4(x − 2) − x ≥ 3(x + 1)','3x − 8 ≥ 3x + 3 → −8 ≥ 3 is false → no solution'],['−2(3 − x) + 5 < 2(x + 4)','2x − 1 < 2x + 8 → −1 < 8 is always true → all real numbers'],['What value of k makes the solution of −2x + k ≤ 5 be x ≥ 3?','−2x ≤ 5 − k → x ≥ (k − 5)/2. Set (k − 5)/2 = 3 → k = 11']]},
 {id:'2-1',t:2,name:'Slope-intercept form',goal:'Find slope, read and write y = mx + b, and graph it.',
 board:`slope m = rise / run
       = (y₂ − y₁) / (x₂ − x₁)
@@ -184,11 +202,11 @@ y = mx + b
 
 ↗ positive   ↘ negative
 → zero       ↑ undefined`,
-ido:'Slope from (2, 1) to (6, 9): 8/4 = 2. Then graph y = −2x + 3: start at 3 on the y-axis, down 2, right 1.',
+ido:'Line through (2, 1) and (6, 9). Slope: (9 − 1)/(6 − 2) = 8/4 = 2. Find b: 1 = 2(2) + b → b = −3. So y = 2x − 3. Graph it: start at −3 on the y-axis, up 2, right 1. Check: (6, 9) → 2(6) − 3 = 9 ✓',
 wedo:['Write the line with slope 1/2 and y-intercept −4.','y = ½x − 4'],
 watch:['Run over rise instead of rise over run.','Subtracting the points in different orders on top and bottom.','Using the x-intercept as b.','Horizontal (0) vs vertical (undefined).'],
 vocab:['slope','rate of change','y-intercept','x-intercept','slope-intercept form'],
-desmos:'Type y = −2x + 3 and click the line to see both intercepts.',
+desmos:'Type y = 2x − 3, then (2, 1) and (6, 9): both points sit on the line. Click the line to see both intercepts.',
 qs:[['Slope and y-intercept of y = 4x − 7','m = 4, b = −7'],['Slope and y-intercept of y = −x + 2','m = −1, b = 2'],['Slope through (1, 2) and (3, 8)','6/2 = 3'],['Slope through (−2, 5) and (2, −3)','−8/4 = −2'],['Slope through (0, 4) and (6, 1)','−3/6 = −1/2'],['Slope of y = 5? Slope of x = 3?','y = 5: 0 (horizontal). x = 3: undefined (vertical)'],['Write the line with slope 3 and y-intercept −2.','y = 3x − 2'],['Write the line through (0, 6) and (3, 0).','m = −2 → y = −2x + 6'],['How do you graph y = (2/3)x − 1?','Start at (0, −1), up 2, right 3 → (3, 1)'],['Write the line through (2, 7) with slope 3.','7 = 3(2) + b → b = 1 → y = 3x + 1']]},
 {id:'2-2',t:2,name:'Point-slope form',goal:'Write a line from a point and a slope, or from two points.',
 board:`y − y₁ = m(x − x₁)
@@ -279,13 +297,15 @@ nav.innerHTML = '<a href="#plan" data-id="plan">Week plan</a><span class="sep"><
 const link = id => { const l = L.find(x => x.id === id); return `<a href="#l-${id}">${id === '4' ? 'Topic 4' : id} ${plain(l.name)}</a>`; };
 
 function week() {
-  return `<div class="head"><h2>The week</h2><span class="tag">Functions first: that's what they asked for help with</span></div>
+  return `<div class="head"><h2>The week</h2><span class="tag">Functions (Topic 3) is the priority: that's what they asked for help with</span></div>
   <div class="week scroll"><table class="stack"><thead><tr><th>Day</th><th>On the whiteboard</th><th>Then they tell Claude</th></tr></thead><tbody>
-  <tr><td>Thu Dec 10</td><td>${link('3-1')}</td><td>"practice 3-1"</td></tr>
-  <tr><td>Fri Dec 11</td><td>${link('2-1')}, then ${link('3-2')}</td><td>"practice 3-2", "practice 2-1"</td></tr>
-  <tr><td>Sat Dec 12</td><td>${link('2-2')}, ${link('2-3')}, quick Topic 1 review (${['1-1','1-2','1-3','1-4','1-5'].map(i=>`<a href="#l-${i}">${i}</a>`).join(', ')}: one example each)</td><td>"practice topic 2", "practice topic 1"</td></tr>
-  <tr><td>Sun Dec 13</td><td>${link('4')}, then functions again with new numbers</td><td>"practice topic 4", "practice topic 3", "vocab"</td></tr>
-  <tr><td>Mon Dec 14</td><td>No board. Go over their mock exam mistakes.</td><td>"mock exam, full"</td></tr>
+  <tr><td>Thu Dec 10</td><td>Topic 1: ${['1-1','1-2','1-3','1-4','1-5'].map(i=>`<a href="#l-${i}">${i}</a>`).join(', ')} and Topic 2: ${link('2-1')}, ${link('2-2')}, ${link('2-3')} ✓ done</td><td>"practice topic 1", "practice topic 2"</td></tr>
+  <tr><td>Fri Dec 11</td><td>Day off</td><td></td></tr>
+  <tr><td>Sat Dec 12 (morning)</td><td>Topic 3: ${link('3-1')}, ${link('3-2')} (functions, the priority)</td><td>"practice topic 3", "vocab"</td></tr>
+  <tr><td>Sat Dec 12 (evening)</td><td>Topic 4: ${link('4')} (they just had the class test, so it can go quicker)</td><td>"practice topic 4"</td></tr>
+  <tr><td>Sun Dec 13 (morning)</td><td>No board. Mock exam, then go over mistakes together.</td><td>"mock exam, full"</td></tr>
+  <tr><td>Sun Dec 13 (afternoon)</td><td>No board. Second mock exam (new questions), then go over mistakes.</td><td>"mock exam, full"</td></tr>
+  <tr><td>Mon Dec 14</td><td>Day off, or light review of Sunday's mistakes</td><td>"practice" (weakest topics), "vocab"</td></tr>
   <tr class="test"><td>Tue Dec 15</td><td colspan="2">Final exam</td></tr></tbody></table></div>
   <div class="cols">
    <div class="step"><p class="k">Each lesson, about 15 minutes</p><ul><li><b>I do:</b> you solve one on the board, out loud</li><li><b>We do:</b> they tell you each step</li><li><b>You do:</b> questions 1–4 alone, everyone shows at once</li><li><b>Check:</b> one explains to the others</li></ul></div>
@@ -307,6 +327,7 @@ function lesson(l, i) {
     <div class="step"><p><span class="k">Desmos:</span> ${plain(l.desmos)}</p></div>
    </section>
   </div>
+  ${l.extra ? `<section class="board extra" aria-label="Also on the board"><h3>Also on the board</h3>${l.extra}</section>` : ''}
   <div class="qhead"><h3>10 questions</h3><div><button class="primary" data-all="1">Show all answers</button> <button data-all="0">Hide all</button></div><p>1–4 are the "you do". Read one out, they solve on paper, then click to check.</p></div>
   <ol class="qs">${l.qs.map(q => `<li><span class="q math">${plain(q[0])}</span><button class="show">Show answer</button><span class="a">${plain(q[1])}</span></li>`).join('')}</ol>`;
 }

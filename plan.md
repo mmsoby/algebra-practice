@@ -8,11 +8,13 @@ practices with Claude. Have Desmos open (desmos.com/calculator).
 
 | Day | Whiteboard | Then say to Claude |
 |-----|-----------|---------------|
-| Thu Dec 10 | 3-1 Relations and functions | "practice 3-1" |
-| Fri Dec 11 | 2-1 Slope-intercept, 3-2 Linear functions | "practice 3-2", "practice 2-1" |
-| Sat Dec 12 | 2-2, 2-3, quick Topic 1 review | "practice topic 2", "practice topic 1" |
-| Sun Dec 13 | Topic 4 systems, functions review | "practice topic 4", "practice topic 3", "vocab" |
-| Mon Dec 14 | None | "mock exam, full", then review mistakes. Sleep. |
+| Thu Dec 10 | Topic 1 (1-1 to 1-5) and Topic 2 (2-1 to 2-3): DONE | "practice topic 1", "practice topic 2" |
+| Fri Dec 11 | Day off | |
+| Sat Dec 12 (morning) | Topic 3: 3-1, 3-2 (functions, the priority) | "practice topic 3", "vocab" |
+| Sat Dec 12 (evening) | Topic 4: systems | "practice topic 4" |
+| Sun Dec 13 (morning) | None | "mock exam, full", then go over mistakes together |
+| Sun Dec 13 (afternoon) | None | "mock exam, full" again (new questions), then go over mistakes |
+| Mon Dec 14 | Day off, or light review of Sunday's mistakes | "practice" (weakest topics), "vocab" |
 | **Tue Dec 15** | **FINAL EXAM** | |
 
 Teacher's notes: vocab and Desmos are important; word problems are not.

@@ -28,6 +28,10 @@ third easy, half medium, the rest hard. Include:
 Write the whole test before starting so the numbers don't drift, but show
 only one question at a time.
 
+**Second exam of the day:** check `progress.md`. If she already took a mock
+exam today, write all-new questions (no repeats) and add 1–2 extra questions
+from the weak topics it logged.
+
 ## 3. During the test
 
 - Show the question. Wait for her answer. Reply only "Got it." and show the
